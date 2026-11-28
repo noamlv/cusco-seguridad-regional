@@ -35,10 +35,10 @@ body.live #contacto .page{animation:none}
 .firma{
   position:fixed;
   z-index:3;
-  left:max(8px,env(safe-area-inset-left));
-  bottom:max(3px,env(safe-area-inset-bottom));
+  left:max(var(--firma-x, max(7vw, calc((100% - 1550px)/2))), env(safe-area-inset-left));
+  bottom:calc(var(--firma-y, clamp(12px, 2.4vh, 28px)) + env(safe-area-inset-bottom));
   display:grid;
-  place-items:center;
+  place-items:center start;
   min-width:60px;
   min-height:32px;
   color:#525d57;
@@ -51,8 +51,9 @@ body.live #contacto .page{animation:none}
 }
 .firma:hover,.firma:focus-visible{text-decoration:underline}
 @media(pointer:coarse){.firma{min-height:44px;align-items:end;padding-bottom:10px}}
+@media(max-width:720px){:root{--firma-x:6vw}}
 
-body{background:white}
+body{background:white;--firma-x:clamp(20px,2vw,32px);--firma-y:clamp(9px,1.3vh,15px)}
 section{border-top:1px solid var(--rule);padding-block:clamp(24px,5vh,72px)}
 #portada{border:0}
 #portada .map-notes{min-height:0}
