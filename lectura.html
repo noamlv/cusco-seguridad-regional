@@ -33,11 +33,11 @@ body.live #contacto .page{animation:none}
 @media print{[data-reveal]{opacity:1!important;visibility:visible!important}.map-notes .map-key[hidden]{display:grid!important}.map-panel{display:none!important}#portada [data-distrito]{opacity:1!important}}
 
 body{background:white}
-section{border-top:1px solid var(--rule);min-height:92svh;padding-block:clamp(60px,11vh,140px)}
-#portada{border:0;min-height:100svh}
+section{border-top:1px solid var(--rule);padding-block:clamp(24px,5vh,72px)}
+#portada{border:0}
 #portada .map-notes{min-height:0}
 .atlas{background:#f6f6f2;color:var(--ink)}
-.territorio{width:min(100%,1000px);margin:auto;padding:clamp(3rem,10vh,7rem) 7vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,7vw,8rem);min-height:70svh}
+.territorio{width:min(100%,1000px);margin:auto;padding:clamp(3rem,10vh,7rem) 7vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,7vw,8rem)}
 .territorio+.territorio{border-top:1px solid #cdd2ca}
 .territorio>.mapa-silueta{display:block;width:100%;max-height:53svh}
 .territorio .map-panel{animation:none}
@@ -47,12 +47,22 @@ section{border-top:1px solid var(--rule);min-height:92svh;padding-block:clamp(60
 .territorio[data-layer="1"] [data-topics~="1"],.territorio[data-layer="2"] [data-topics~="2"],
 .territorio[data-layer="3"] [data-topics~="3"],.territorio[data-layer="4"] [data-topics~="4"],
 .territorio[data-layer="5"] [data-topics~="5"]{opacity:1;fill:var(--color)}
+@media screen{
+ html{scroll-snap-type:y mandatory}
+ section,.territorio{
+   min-height:100vh;
+   min-height:100dvh;
+   scroll-snap-align:start;
+   scroll-snap-stop:always;
+ }
+}
 @media(prefers-reduced-motion:no-preference){
  .rise{animation:read-in .56s cubic-bezier(.2,.7,.25,1) both}
  @keyframes read-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 }
 @media(max-width:720px){
- .territorio{padding:3rem 6vw;gap:1rem;min-height:64svh;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+ section{padding-block:clamp(24px,5svh,48px)}
+ .territorio{padding:3rem 6vw;gap:1rem;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
  .territorio .map-panel h3{font-size:1.42rem}
  .territorio .map-panel dl{font-size:.9rem}
  .mapa-con-leyenda{gap:1rem}
